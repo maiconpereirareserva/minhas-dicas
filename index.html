@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="GamePath: guias, missões, dicas pessoais e configurações de controles para jogos de PC e console.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="GamePath — Seu copiloto nos jogos">
+  <meta property="og:description" content="Guias, missões, progresso, notas, dicas pessoais e perfis de controles em um PWA offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icons/icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <title>GamePath</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+  <div id="app-shell" class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#/home" aria-label="GamePath — início">
+        <img src="assets/icons/icon.svg" width="42" height="42" alt="">
+        <span><strong>GamePath</strong><small>Seu copiloto nos jogos</small></span>
+      </a>
+      <nav id="side-nav" class="side-nav"></nav>
+      <div class="sidebar-footer">
+        <button id="install-button-side" class="button secondary full" data-action="install" hidden>⬇ Instalar aplicativo</button>
+        <div id="connection-badge" class="status-badge" role="status">● Verificando conexão</div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" data-action="toggle-sidebar" aria-label="Abrir menu">☰</button>
+        <button class="global-search-trigger" data-action="focus-search" aria-label="Abrir pesquisa global">
+          <span>⌕</span><span>Pesquisar jogos, missões, dicas e controles</span><kbd>/</kbd>
+        </button>
+        <div class="top-actions">
+          <button class="icon-button" data-action="toggle-theme" aria-label="Alternar tema">◐</button>
+          <a class="icon-button" href="#/updates" aria-label="Atualizações">◴</a>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <div class="loading-state" aria-live="polite">
+          <div class="spinner"></div>
+          <p>Preparando o GamePath…</p>
+        </div>
+      </main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegação principal no celular"></nav>
+  </div>
+
+  <div id="search-overlay" class="search-overlay" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search-box-large">
+        <span>⌕</span>
+        <input id="global-search-input" type="search" autocomplete="off" placeholder="Digite uma dúvida, missão, comando…" aria-labelledby="search-title">
+        <button class="icon-button" data-action="close-search" aria-label="Fechar pesquisa">✕</button>
+      </div>
+      <h2 id="search-title" class="sr-only">Pesquisa global</h2>
+      <div id="search-suggestions"></div>
+    </div>
+  </div>
+
+  <div id="onboarding" class="onboarding" hidden aria-live="polite"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <input id="import-file-input" type="file" accept="application/json,.json" hidden>
+
+  <noscript>
+    <div class="noscript">O GamePath precisa de JavaScript para funcionar.</div>
+  </noscript>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
